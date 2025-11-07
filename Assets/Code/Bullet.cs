@@ -44,6 +44,23 @@ namespace Code
                     .AddOrGetComponent(other.collider.gameObject)
                     .AddForce(_rigidbody.velocity * _force, ForceMode.Impulse);
             }
+
+            if (other.collider.TryGetComponent(out HealthEnemy healthEnemy))
+            {
+                if (healthEnemy.CanTakeDamageEnemy(_damage))
+                {
+                    if (tryRicochet == false)
+                    {
+                        ContactPoint contact = other.contacts[0];
+                    }
+                    return;
+                }
+
+                RigidbodyHelper
+                    .AddOrGetComponent(other.collider.gameObject)
+                    .AddForce(_rigidbody.velocity * _force, ForceMode.Impulse);
+            }
+
         }
 
         private bool TryRicochet()

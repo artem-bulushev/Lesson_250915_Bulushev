@@ -44,6 +44,18 @@ namespace Code
                          .GetOrAddRigidbody()
                          .AddExplosionForce(_powerExplosion, center, radius);
                 }
+
+                if (collidedObject.TryGetComponent(out HealthEnemy healthEnemy))
+                {
+                    if (healthEnemy.CanTakeDamageEnemy(healthEnemy.MaxHp))
+                    {
+                        return;
+                    }
+
+                    healthEnemy.gameObject
+                         .GetOrAddRigidbody()
+                         .AddExplosionForce(_powerExplosion, center, radius);
+                }
             }
         }
         public void Run(Vector3 path)
